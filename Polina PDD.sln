@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Polina PDD", "Polina PDD.csproj", "{7288BA8C-869B-4417-8E0F-5EEA9FD0106A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7288BA8C-869B-4417-8E0F-5EEA9FD0106A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7288BA8C-869B-4417-8E0F-5EEA9FD0106A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7288BA8C-869B-4417-8E0F-5EEA9FD0106A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7288BA8C-869B-4417-8E0F-5EEA9FD0106A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F4E8A494-FB81-4622-BF5C-368D85EFEBFB}
+	EndGlobalSection
+EndGlobal
