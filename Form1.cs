@@ -1,5 +1,6 @@
 ﻿// Form1.cs
 using System;
+using System.Text;
 using System.Windows.Forms;
 
 namespace Polina_PDD
@@ -7,11 +8,11 @@ namespace Polina_PDD
     // Класс для представления нарушения ПДД
     public class Violation
     {
-        public string Date;
-        public string Time;
-        public string Type;
-        public double Fine;
-        public bool IsPaid;
+        public string Date { get; set; }
+        public string Time { get; set; }
+        public string Type { get; set; }
+        public double Fine { get; set; }
+        public bool IsPaid { get; set; }
 
         public Violation(string date, string time, string type, double fine)
         {
@@ -28,16 +29,17 @@ namespace Polina_PDD
         }
     }
 
-    // Класс для представления автомашины (изменён метод GetInfo: используем Environment.NewLine для корректных переходов на новую строку в WinForms).
+
+    // Класс для представления автомашины
     public class Car
     {
-        public string LicensePlate;
-        public string Owner;
-        private Violation[] violations;  // Остаётся приватным для инкапсуляции
-        public int ViolationCount;
-        private const int MaxViolations = 10;
+        public string LicensePlate { get; set; }     // было поле
+        public string Owner { get; set; }            // было поле
 
-        // Константа для отступа (4 пробела).
+        private Violation[] violations;              // приватное поле - оставляем
+        public int ViolationCount { get; private set; }
+
+        private const int MaxViolations = 10;
         private const string Indent = "    ";
 
         public Car(string licensePlate, string owner)
@@ -51,9 +53,8 @@ namespace Polina_PDD
         public bool AddViolation(Violation violation)
         {
             if (ViolationCount >= MaxViolations)
-            {
                 return false;
-            }
+
             violations[ViolationCount] = violation;
             ViolationCount++;
             return true;
@@ -62,38 +63,38 @@ namespace Polina_PDD
         public bool AllFinesPaid()
         {
             for (int i = 0; i < ViolationCount; i++)
-            {
                 if (!violations[i].IsPaid)
-                {
                     return false;
-                }
-            }
+
             return true;
         }
 
-        // Метод: оплачивает все штрафы для этой машины.
         public void PayAll()
         {
             for (int i = 0; i < ViolationCount; i++)
-            {
                 violations[i].Pay();
-            }
         }
 
         public string GetInfo()
         {
-            string info = $"{LicensePlate}{Environment.NewLine}";  // Номер машины без отступа + новая строка
-            info += $"{Indent}Владелец: {Owner}{Environment.NewLine}";  // Отступ + владелец + новая строка
-            info += $"{Indent}Нарушения:{Environment.NewLine}";  // Отступ + "Нарушения" + новая строка
+            var sb = new StringBuilder();
+
+            sb.AppendLine(LicensePlate);
+            sb.AppendLine($"{Indent}Владелец: {Owner}");
+            sb.AppendLine($"{Indent}Нарушения:");
+
             for (int i = 0; i < ViolationCount; i++)
             {
                 var v = violations[i];
-                string paidStatus = v.IsPaid ? "Оплачен" : "Не оплачен";
-                info += $"{Indent}{Indent}- Дата: {v.Date}, Время: {v.Time}, Вид: {v.Type}, Штраф: {v.Fine}, Статус: {paidStatus}{Environment.NewLine}";  // Двойной отступ + нарушение + новая строка
+                var paidStatus = v.IsPaid ? "Оплачен" : "Не оплачен";
+
+                sb.AppendLine($"{Indent}{Indent}- Дата: {v.Date}, Время: {v.Time}, Вид: {v.Type}, Штраф: {v.Fine}, Статус: {paidStatus}");
             }
-            return info;
+
+            return sb.ToString();
         }
     }
+
 
     // Класс для базы данных
     public class TrafficDatabase
